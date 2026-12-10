@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-pure: #FFFFFF;
+  --bg-warm: #FAFAF8;
+  --forest: #1E4D3B;
+  --forest-fresh: #2D6A4F;
+  --sage: #88A896;
+  --sage-soft: #E6EFEA;
+  --terracotta: #C88A55;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-pure);
+  --color-foreground: var(--forest);
+  --color-forest: #1E4D3B;
+  --color-forest-fresh: #2D6A4F;
+  --color-sage: #88A896;
+  --color-sage-soft: #E6EFEA;
+  --color-terracotta: #C88A55;
+  --color-warm-white: #FAFAF8;
+  --font-display: var(--font-oswald), sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FFFFFF;
+  color: #1E4D3B;
+  font-family: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-oswald), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-ui {
+  font-family: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Hide scrollbar completely while keeping Shift+Scroll / Touchpad / Thumb swipe */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background-color: #E6EFEA;
+  color: #1E4D3B;
 }
