@@ -89,9 +89,9 @@ export function Footer() {
             {t("CEK LOKASI DIRUMA", "CHECK DIRUMA LOCATION")}
           </h2>
 
-          <div className="border-[1.5px] border-[#1E4D3B] p-2 bg-[#FAFAF8]">
+          <div className="rounded-2xl border-[1.5px] border-[#1E4D3B]/35 p-2.5 bg-[#FAFAF8] overflow-hidden">
             <BuildingLineSketch viewIndex={sketchIndex} />
-            <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#1E4D3B] text-[10px] font-bold">
+            <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#88A896] text-[10px] font-bold">
               <button
                 type="button"
                 onClick={() => setSketchIndex((i) => (i === 0 ? 1 : 0))}
@@ -109,7 +109,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="border-[1.5px] border-[#1E4D3B] bg-[#FFFFFF]">
+          <div className="rounded-2xl border-[1.5px] border-[#1E4D3B]/35 bg-[#FFFFFF] overflow-hidden">
             <div className="p-3.5">
               <p className="text-xs font-bold uppercase text-[#1E4D3B]">
                 {LOCATION_INFO.name}
@@ -237,7 +237,7 @@ export function Footer() {
             href={LOCATION_INFO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block border-[1.5px] border-[#1E4D3B] p-3.5 hover:bg-[#E6EFEA] transition-colors"
+            className="block rounded-2xl border-[1.5px] border-[#1E4D3B]/35 p-3.5 hover:bg-[#E6EFEA] transition-colors"
           >
             <p className="text-xs font-bold text-[#1E4D3B]">
               {LOCATION_INFO.phoneDisplay}
@@ -247,7 +247,7 @@ export function Footer() {
             </p>
           </a>
 
-          <div className="border-[1.5px] border-[#1E4D3B] p-3.5 bg-[#FAFAF8]">
+          <div className="rounded-2xl border-[1.5px] border-[#1E4D3B]/35 p-3.5 bg-[#FAFAF8]">
             <p className="text-xs font-bold text-[#1E4D3B]">
               {LOCATION_INFO.hours}
             </p>
@@ -259,7 +259,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Legal & Copyright Strip */}
-      <div className="w-full px-6 sm:px-10 py-5 border-t-[1.5px] border-[#1E4D3B] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-wider text-[#1E4D3B]">
+      <div className="w-full px-6 sm:px-10 py-5 border-t border-dashed border-[#88A896] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-wider text-[#1E4D3B]">
         <div className="flex flex-wrap items-center gap-4">
           <a href="#tentang" className="hover:underline">
             {t("SYARAT DAN KETENTUAN", "TERMS & CONDITIONS")}

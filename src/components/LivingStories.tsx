@@ -308,12 +308,12 @@ export function LivingStories() {
   return (
     <section
       id="cerita"
-      className="w-full h-[100svh] min-h-[600px] bg-[#FAFAF8] flex flex-col justify-between overflow-hidden pb-[78px] md:pb-6 pt-5 md:pt-[80px] border-b-[1.5px] border-[#1E4D3B]"
+      className="w-full h-[100svh] min-h-[600px] bg-[#E6EFEA] flex flex-col justify-between overflow-hidden pb-[78px] md:pb-6 pt-5 md:pt-[76px]"
     >
       {/* Clean Header */}
       <div className="shrink-0 w-full px-5 sm:px-10 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <p className="font-mono-ui text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#88A896] mb-1">
+          <p className="font-mono-ui text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#2D6A4F] mb-1">
             {t("CERITA TETANGGA • @DIRUMACOFFEELIVING", "NEIGHBOR STORIES • @DIRUMACOFFEELIVING")}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase leading-[0.98] text-[#1E4D3B]">
@@ -325,31 +325,33 @@ export function LivingStories() {
         </div>
       </div>
 
-      {/* Continuous Seamless Panoramic Photo Collage (Zero visible scrollbar!) */}
-      <div
-        ref={trackRef}
-        onMouseEnter={() => {
-          isPointerOverRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isPointerOverRef.current = false;
-          stopDragging();
-        }}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={stopDragging}
-        onTouchStart={() => {
-          pausedUntilRef.current = performance.now() + 2500;
-        }}
-        onTouchEnd={() => {
-          pausedUntilRef.current = performance.now() + 1400;
-        }}
-        className={`flex-1 min-h-0 w-full flex items-stretch overflow-x-auto no-scrollbar border-y-[1.5px] border-[#1E4D3B] bg-[#FFFFFF] ${
-          isGrabbing ? "cursor-grabbing" : "cursor-grab"
-        }`}
-      >
-        <PanoramicStorySequence suffix="set-a" lang={lang} />
-        <PanoramicStorySequence suffix="set-b" lang={lang} />
+      {/* Continuous Seamless Panoramic Photo Collage (Zero straight borders, zero visible scrollbar!) */}
+      <div className="flex-1 min-h-0 w-full relative flex flex-col">
+        <div
+          ref={trackRef}
+          onMouseEnter={() => {
+            isPointerOverRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isPointerOverRef.current = false;
+            stopDragging();
+          }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={stopDragging}
+          onTouchStart={() => {
+            pausedUntilRef.current = performance.now() + 2500;
+          }}
+          onTouchEnd={() => {
+            pausedUntilRef.current = performance.now() + 1400;
+          }}
+          className={`flex-1 min-h-0 w-full flex items-stretch overflow-x-auto no-scrollbar bg-[#FFFFFF] ${
+            isGrabbing ? "cursor-grabbing" : "cursor-grab"
+          }`}
+        >
+          <PanoramicStorySequence suffix="set-a" lang={lang} />
+          <PanoramicStorySequence suffix="set-b" lang={lang} />
+        </div>
       </div>
 
       {/* Bottom Clean Instagram Link Strip */}

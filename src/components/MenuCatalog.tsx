@@ -49,10 +49,10 @@ export function MenuCatalog() {
   return (
     <section
       id="menu"
-      className="w-full h-[100svh] min-h-[600px] flex flex-col overflow-hidden bg-[#FAFAF8] text-[#1E4D3B] border-b-[1.5px] border-[#1E4D3B] pb-[74px] md:pb-0 md:pt-[66px]"
+      className="w-full h-[100svh] min-h-[600px] flex flex-col overflow-hidden bg-[#FAFAF8] text-[#1E4D3B] pb-[74px] md:pb-0 md:pt-[66px]"
     >
-      {/* Clean Top Header */}
-      <div className="shrink-0 w-full px-4 sm:px-8 py-2.5 sm:py-3.5 bg-[#FFFFFF] border-b-[1.5px] border-[#1E4D3B] flex items-center justify-between gap-4">
+      {/* Clean Top Header (no harsh horizontal line) */}
+      <div className="shrink-0 w-full px-4 sm:px-8 pt-4 pb-2 sm:pt-5 sm:pb-3 bg-[#FAFAF8] flex items-center justify-between gap-4">
         <div>
           <p className="font-mono-ui text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#88A896]">
             {t(
@@ -65,15 +65,15 @@ export function MenuCatalog() {
           </h2>
         </div>
 
-        <span className="hidden sm:inline-block font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#C88A55]">
+        <span className="hidden sm:inline-block rounded-full bg-[#E6EFEA] px-3.5 py-1 font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#1E4D3B]">
           {t("DAPUR & BAR PURWOKERTO", "PURWOKERTO KITCHEN & BAR")}
         </span>
       </div>
 
       {/* MOBILE REAL-PICT COMPACT STRIP */}
-      <div className="lg:hidden shrink-0 bg-[#E6EFEA] border-b-[1.5px] border-[#1E4D3B] p-2.5">
-        <div className="bg-[#FFFFFF] border-[1.5px] border-[#1E4D3B] p-2 grid grid-cols-12 gap-2.5 items-stretch">
-          <div className="col-span-5 relative h-[106px] sm:h-[130px] overflow-hidden border border-[#1E4D3B] bg-[#FAFAF8]">
+      <div className="lg:hidden shrink-0 px-3 pb-2.5 bg-[#FAFAF8]">
+        <div className="rounded-2xl bg-[#FFFFFF] border-[1.5px] border-[#1E4D3B]/35 p-2 grid grid-cols-12 gap-2.5 items-stretch">
+          <div className="col-span-5 relative h-[106px] sm:h-[130px] rounded-xl overflow-hidden bg-[#E6EFEA]">
             <AnimatePresence mode="wait">
               <motion.img
                 key={selectedItem.id + selectedItem.photo + "-mob"}
@@ -142,10 +142,10 @@ export function MenuCatalog() {
                     aria-selected={isActive}
                     type="button"
                     onClick={() => handleCategoryClick(cat.id)}
-                    className={`cursor-pointer px-1 sm:px-3 py-1.5 sm:py-2 font-mono-ui text-[8.5px] sm:text-[11px] font-bold uppercase tracking-tight sm:tracking-wider border-[1.5px] border-[#1E4D3B] transition-colors truncate ${
+                    className={`cursor-pointer rounded-full px-1 sm:px-3 py-1.5 sm:py-2 font-mono-ui text-[8.5px] sm:text-[11px] font-bold uppercase tracking-tight sm:tracking-wider border-[1.5px] transition-colors truncate ${
                       isActive
-                        ? "bg-[#1E4D3B] text-[#FFFFFF]"
-                        : "bg-[#FFFFFF] text-[#1E4D3B] hover:bg-[#E6EFEA]"
+                        ? "bg-[#1E4D3B] text-[#FFFFFF] border-[#1E4D3B]"
+                        : "bg-[#FFFFFF] text-[#1E4D3B] border-[#1E4D3B]/30 hover:border-[#1E4D3B] hover:bg-[#E6EFEA]"
                     }`}
                   >
                     {lang === "id" ? cat.labelId : cat.labelEn}
@@ -181,10 +181,10 @@ export function MenuCatalog() {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedItem(item)}
-                      className={`cursor-pointer text-left p-2 sm:p-3 border-[1.5px] border-[#1E4D3B] transition-colors flex flex-col justify-between ${
+                      className={`cursor-pointer text-left rounded-2xl p-2 sm:p-3 border-[1.5px] transition-colors flex flex-col justify-between ${
                         isSelected
-                          ? "bg-[#1E4D3B] text-[#FFFFFF]"
-                          : "bg-[#FFFFFF] text-[#1E4D3B] hover:bg-[#E6EFEA]"
+                          ? "bg-[#1E4D3B] text-[#FFFFFF] border-[#1E4D3B]"
+                          : "bg-[#FFFFFF] text-[#1E4D3B] border-[#1E4D3B]/25 hover:border-[#1E4D3B] hover:bg-[#E6EFEA]"
                       }`}
                     >
                       <div>
@@ -282,19 +282,19 @@ export function MenuCatalog() {
           </div>
         </div>
 
-        {/* DESKTOP RIGHT: Framed Real-Pict Photo Showcase */}
-        <div className="hidden lg:flex lg:col-span-5 bg-[#E6EFEA] border-l-[1.5px] border-[#1E4D3B] p-6 xl:p-8 items-center justify-center min-h-0">
-          <div className="w-full max-w-md bg-[#FFFFFF] border-[1.5px] border-[#1E4D3B] p-4 flex flex-col">
-            <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-dashed border-[#1E4D3B]">
+        {/* DESKTOP RIGHT: Framed Real-Pict Photo Showcase (Organic soft-corner frame, no straight divider line!) */}
+        <div className="hidden lg:flex lg:col-span-5 bg-[#FAFAF8] p-6 xl:p-8 items-center justify-center min-h-0">
+          <div className="w-full max-w-md rounded-3xl bg-[#FFFFFF] border-[1.5px] border-[#1E4D3B]/35 p-4 flex flex-col">
+            <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-dashed border-[#88A896]">
               <span className="font-mono-ui text-[10px] font-bold uppercase tracking-[0.14em] text-[#2D6A4F]">
                 {t("REAL PICT • SAJIAN DIRUMA", "REAL PICT • DIRUMA SERVE")}
               </span>
-              <span className="px-2.5 py-0.5 bg-[#1E4D3B] text-[#FFFFFF] font-mono-ui text-xs font-bold">
+              <span className="rounded-full px-2.5 py-0.5 bg-[#1E4D3B] text-[#FFFFFF] font-mono-ui text-xs font-bold">
                 {selectedItem.price}
               </span>
             </div>
 
-            <div className="relative h-[195px] xl:h-[235px] w-full overflow-hidden border-[1.5px] border-[#1E4D3B] bg-[#FAFAF8]">
+            <div className="relative h-[195px] xl:h-[235px] w-full rounded-2xl overflow-hidden bg-[#E6EFEA]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={selectedItem.id + selectedItem.photo}
@@ -345,7 +345,7 @@ export function MenuCatalog() {
                   ).map((ing) => (
                     <span
                       key={ing}
-                      className="px-2 py-0.5 bg-[#E6EFEA] border border-[#1E4D3B] font-mono-ui text-[10px] font-bold text-[#1E4D3B]"
+                      className="rounded-full px-2.5 py-0.5 bg-[#E6EFEA] font-mono-ui text-[10px] font-bold text-[#1E4D3B]"
                     >
                       {ing}
                     </span>
@@ -359,7 +359,7 @@ export function MenuCatalog() {
                 )}.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3.5 w-full inline-flex items-center justify-center gap-2 bg-[#1E4D3B] border-[1.5px] border-[#1E4D3B] py-2.5 px-4 font-mono-ui text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#2D6A4F] transition-colors"
+                className="mt-3.5 w-full rounded-full inline-flex items-center justify-center gap-2 bg-[#1E4D3B] py-2.5 px-4 font-mono-ui text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#2D6A4F] transition-colors"
               >
                 <span>{t("PESAN SAJIAN INI", "ORDER THIS ITEM")}</span>
                 <ArrowHandIcon className="w-4 h-4" />

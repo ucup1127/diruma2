@@ -451,7 +451,7 @@ export function HeroBarForeground() {
         <rect x="-4" y="142" width="1608" height="22" fill="#C88A55" stroke="#1A1A1A" strokeWidth="2.8" />
 
         {/* Full-Width Botanical Green Bar Front */}
-        <rect x="-4" y="164" width="1608" height="95" fill="#1E4D3B" stroke="#1A1A1A" strokeWidth="2.8" />
+        <rect x="-4" y="164" width="1608" height="95" fill="#1E4D3B" />
 
         {/* Vertical Fluted Slats Across Bar Front */}
         {Array.from({ length: 32 }).map((_, i) => {

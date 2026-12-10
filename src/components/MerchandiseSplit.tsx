@@ -10,7 +10,7 @@ export function MerchandiseSplit() {
   return (
     <section
       id="galeri"
-      className="w-full h-[100svh] min-h-[600px] pb-[74px] md:pb-0 md:pt-[66px] grid grid-cols-1 lg:grid-cols-2 border-y-[1.5px] border-[#1E4D3B] overflow-hidden"
+      className="w-full h-[100svh] min-h-[600px] pb-[74px] md:pb-0 md:pt-[64px] grid grid-cols-1 lg:grid-cols-2 bg-[#2D6A4F] overflow-hidden"
     >
       {/* KOLOM KIRI (50% - Katalog Produk Kedai Diruma) */}
       <div className="bg-[#2D6A4F] text-[#FFFFFF] p-4 sm:p-8 lg:p-10 flex flex-col justify-between min-h-0">
@@ -22,22 +22,22 @@ export function MerchandiseSplit() {
             {t("LINI PRODUK KEDAI DIRUMA", "DIRUMA SHOP LINEUP")}
           </h2>
 
-          {/* Grid Kartu Produk Kotak Bersih (rounded-none) */}
+          {/* Grid Kartu Produk Organik Lembut */}
           <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
             {MERCH_ITEMS.map((item) => (
               <div
                 key={item.id}
-                className="bg-[#FFFFFF] text-[#1E4D3B] border-[1.5px] border-[#1E4D3B] flex flex-col justify-between"
+                className="rounded-2xl bg-[#FFFFFF] text-[#1E4D3B] p-1.5 sm:p-2 flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  <div className="aspect-square w-full overflow-hidden border-b-[1.5px] border-[#1E4D3B] bg-[#FAFAF8]">
+                  <div className="aspect-square w-full rounded-xl overflow-hidden bg-[#FAFAF8]">
                     <img
                       src={item.photo}
                       alt={lang === "id" ? item.nameId : item.nameEn}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <div className="p-2 sm:p-3">
+                  <div className="px-1.5 pt-2 sm:pt-2.5">
                     <h3 className="font-mono-ui text-[10px] sm:text-xs font-bold leading-snug text-[#1E4D3B] line-clamp-2 min-h-[28px] sm:min-h-[34px]">
                       {lang === "id" ? item.nameId : item.nameEn}
                     </h3>
@@ -47,7 +47,7 @@ export function MerchandiseSplit() {
                   </div>
                 </div>
 
-                <div className="px-2 sm:px-3 pb-2.5 sm:pb-3">
+                <div className="px-1.5 pb-2 pt-1.5">
                   <a
                     href={`${LOCATION_INFO.whatsappUrl}%20Saya%20ingin%20beli%20${encodeURIComponent(
                       item.nameId
@@ -73,29 +73,31 @@ export function MerchandiseSplit() {
       </div>
 
       {/* KOLOM KANAN (50% - Foto Etalase Pintu Kedai Asli) */}
-      <div className="relative min-h-[210px] lg:min-h-0 border-t-[1.5px] lg:border-t-0 lg:border-l-[1.5px] border-[#1E4D3B] overflow-hidden bg-[#FAFAF8]">
-        <img
-          src="/images/storefront-3.jpg"
-          alt="Etalase Pintu Masuk dan Jendela Kaca Diruma Coffee & Living Purwokerto"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+      <div className="relative min-h-[210px] lg:min-h-0 overflow-hidden bg-[#2D6A4F] p-3 pt-0 lg:p-5">
+        <div className="relative w-full h-full rounded-2xl overflow-hidden">
+          <img
+            src="/images/storefront-3.jpg"
+            alt="Etalase Pintu Masuk dan Jendela Kaca Diruma Coffee & Living Purwokerto"
+            className="w-full h-full object-cover"
+          />
 
-        <div className="absolute top-3 left-3 sm:top-6 sm:left-6 bg-[#FFFFFF] border-[1.5px] border-[#1E4D3B] px-3 py-1.5">
-          <p className="font-display text-base sm:text-lg font-bold uppercase text-[#1E4D3B] leading-none">
-            DIRUMA
-          </p>
-          <p className="font-mono-ui text-[9px] sm:text-[10px] font-bold text-[#2D6A4F] mt-0.5">
-            NO. 255 • PURWOKERTO
-          </p>
-        </div>
+          <div className="absolute top-3 left-3 sm:top-5 sm:left-5 rounded-xl bg-[#FFFFFF]/95 px-3 py-1.5">
+            <p className="font-display text-base sm:text-lg font-bold uppercase text-[#1E4D3B] leading-none">
+              DIRUMA
+            </p>
+            <p className="font-mono-ui text-[9px] sm:text-[10px] font-bold text-[#2D6A4F] mt-0.5">
+              NO. 255 • PURWOKERTO
+            </p>
+          </div>
 
-        <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 bg-[#1E4D3B] border-[1.5px] border-[#FFFFFF] px-3 py-2 text-[#FFFFFF]">
-          <p className="font-mono-ui text-[9px] uppercase tracking-widest text-[#E6EFEA]">
-            {t("STIKER JAM BUKA", "OPENING HOURS")}
-          </p>
-          <p className="font-mono-ui text-[10px] sm:text-xs font-bold mt-0.5">
-            {t("SETIAP HARI • 07.00 - 22.00 WIB", "DAILY • 07:00 - 22:00 WIB")}
-          </p>
+          <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 rounded-xl bg-[#1E4D3B]/95 px-3.5 py-2 text-[#FFFFFF]">
+            <p className="font-mono-ui text-[9px] uppercase tracking-widest text-[#E6EFEA]">
+              {t("STIKER JAM BUKA", "OPENING HOURS")}
+            </p>
+            <p className="font-mono-ui text-[10px] sm:text-xs font-bold mt-0.5">
+              {t("SETIAP HARI • 07.00 - 22.00 WIB", "DAILY • 07:00 - 22:00 WIB")}
+            </p>
+          </div>
         </div>
       </div>
     </section>
