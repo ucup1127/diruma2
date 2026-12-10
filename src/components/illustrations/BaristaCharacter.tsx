@@ -67,36 +67,7 @@ export function BaristaCharacter({
           role="img"
           aria-label="Ilustrasi Barista Diruma Coffee & Living"
         >
-          {/* Waving Right Arm (greeting visitors continuously) */}
-          <motion.g
-            animate={{ rotate: [0, 14, -5, 12, 0] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-            style={{ originX: "150px", originY: "136px" }}
-          >
-            <path
-              d="M144 128C156 128 168 135 174 147L158 156C153 148 148 145 142 144Z"
-              fill="#FFFFFF"
-              stroke="#1A1A1A"
-              strokeWidth="2.6"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M162 152C170 140 177 125 182 115C185 109 193 112 191 119C187 132 179 149 169 162C165 166 158 160 162 152Z"
-              fill="#F3CBB0"
-              stroke="#1A1A1A"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M184 114C185 110 189 109 190 113"
-              stroke="#1A1A1A"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </motion.g>
-
-          {/* Torso - White T-Shirt */}
+          {/* Torso - White T-Shirt (drawn first so sleeves connect seamlessly) */}
           <path
             d="M52 142C54 123 70 116 105 116C140 116 156 123 158 142L163 226H47L52 142Z"
             fill="#FFFFFF"
@@ -105,27 +76,61 @@ export function BaristaCharacter({
             strokeLinejoin="round"
           />
 
-          {/* Left T-shirt Sleeve */}
+          {/* Waving Right Forearm & Hand (pivots strictly from inside the fixed sleeve cuff!) */}
+          <motion.g
+            animate={{ rotate: [-5, 7, -3, 6, -5] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "162px 147px", transformBox: "view-box" }}
+          >
+            {/* Rounded elbow/upper-arm base tucked cleanly inside sleeve */}
+            <path
+              d="M155 144C158 140 166 141 168 148C174 136 179 124 183 115C186 109 194 112 192 119C188 132 180 148 169 160C163 166 152 157 155 144Z"
+              fill="#F3CBB0"
+              stroke="#1A1A1A"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M185 114C186 110 190 109 191 113"
+              stroke="#1A1A1A"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </motion.g>
+
+          {/* Static Right T-shirt Sleeve (attached firmly to shoulder & overlaps forearm base) */}
           <path
-            d="M66 125C52 128 40 139 36 154L54 160C57 151 62 146 68 144Z"
+            d="M144 123C158 124 169 133 174 146L156 154C153 147 148 144 142 143"
             fill="#FFFFFF"
             stroke="#1A1A1A"
             strokeWidth="2.6"
+            strokeLinecap="round"
             strokeLinejoin="round"
           />
 
-          {/* Left Arm holding cup */}
+          {/* Left Arm holding cup (starts tucked inside left sleeve) */}
           <path
-            d="M42 156C38 171 42 184 55 189C64 192 75 187 82 183"
+            d="M47 151C40 168 43 184 55 189C64 192 75 187 82 183"
             stroke="#1A1A1A"
             strokeWidth="12"
             strokeLinecap="round"
           />
           <path
-            d="M42 156C38 171 42 184 55 189C64 192 75 187 82 183"
+            d="M47 151C40 168 43 184 55 189C64 192 75 187 82 183"
             stroke="#F3CBB0"
             strokeWidth="7.2"
             strokeLinecap="round"
+          />
+
+          {/* Static Left T-shirt Sleeve (overlaps left upper arm cleanly) */}
+          <path
+            d="M66 123C51 126 40 137 36 152L54 159C57 150 62 145 68 143"
+            fill="#FFFFFF"
+            stroke="#1A1A1A"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
 
           {/* Botanical Green Apron (#1E4D3B) */}
